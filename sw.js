@@ -1,9 +1,1 @@
-const CACHE='palmline-mobile-v1';
-const APP=['./','./index.html','./manifest.webmanifest','./icon.svg'];
-const CDN='https://cdn.babylonjs.com/babylon.js';
-self.addEventListener('install',event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(APP);try{const r=await fetch(CDN,{mode:'cors'});if(r.ok)await c.put(CDN,r);}catch(e){}await self.skipWaiting();})());});
-self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim();})());});
-self.addEventListener('fetch',event=>{const u=new URL(event.request.url);if(event.request.method!=='GET')return;
- if(u.origin===location.origin){event.respondWith(caches.match(event.request).then(r=>r||fetch(event.request).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(event.request,copy));return res;}).catch(()=>caches.match('./index.html'))));}
- else if(u.href===CDN){event.respondWith(caches.match(CDN).then(r=>r||fetch(event.request)));}
-});
+const CACHE="palmline-v4-shell";const FILES=["./","./index.html","./manifest.webmanifest","./icon.svg"];self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener("fetch",e=>{if(e.request.method==="GET"&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match("./index.html"))));});

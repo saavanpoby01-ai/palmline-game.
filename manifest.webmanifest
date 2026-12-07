@@ -1,19 +1,10 @@
 {
-  "name": "PALMLINE \u2014 Mobile Open City",
+  "name": "PALMLINE Vice Coast V4",
   "short_name": "PALMLINE",
-  "description": "A tropical 3D open-city driving game.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#07151b",
-  "theme_color": "#07151b",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#071521",
+  "theme_color": "#071521"
 }
